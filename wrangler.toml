@@ -1,0 +1,20 @@
+name = "mike-pet-grooming"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mike-pet-grooming"
+database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "mike-pet-grooming-photos"
+
+[vars]
+APP_NAME = "MIKE PET GROOMING"
+TIME_ZONE = "Asia/Taipei"
