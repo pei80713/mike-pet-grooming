@@ -1,29 +1,110 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#81D8D0">
-  <title>麥克寵物美容精品｜預約服務</title>
+  <title>MIKE PET GROOMING</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    :root{--teal:#81D8D0;--cream:#FFFDF5;--ink:#244C49;--sand:#D6C7B2}
-    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
-    header{padding:28px 20px;background:var(--teal);text-align:center}h1{font-size:24px;margin:0 0 6px}header p{margin:0;font-size:13px}
-    main{max-width:680px;margin:28px auto;padding:0 18px}.panel{background:white;border:1px solid #e8e1d5;border-radius:18px;padding:22px;box-shadow:0 5px 20px #244c4910}
-    .notice{line-height:1.8;font-size:14px}.services{display:grid;gap:12px;margin-top:18px}.service{border:1px solid var(--sand);border-radius:12px;padding:16px}.service strong{display:block;margin-bottom:5px}.muted{color:#617875;font-size:13px}
-    footer{text-align:center;padding:26px;font-size:12px;color:#617875}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #FFFDF5;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #244C49;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 24px;
+      background: white;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 8px 35px #244c4912;
+    }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    p { color: #71817c; line-height: 1.7; }
+    .logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #81D8D0;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+    #google-login {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+    #message { margin-top: 20px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <header><h1>麥克寵物美容精品</h1><p>MIKE PET GROOMING</p></header>
-  <main><section class="panel">
-    <h2>線上預約服務</h2>
-    <p class="notice">歡迎使用線上預約。送出預約需求後，須由店家確認才算正式成立。預約時段依店家後台開放情況為準。</p>
-    <div class="services">
-      <div class="service"><strong>洗澡＋基礎美容</strong><span class="muted">依犬隻體型及毛量估算服務時間。</span></div>
-      <div class="service"><strong>全身剪毛大美容</strong><span class="muted">依犬隻體型及毛量估算服務時間。</span></div>
-    </div>
-    <p class="muted" style="margin-top:18px">目前為系統建置中的首頁樣板，尚未開放實際預約。</p>
-  </section></main>
-  <footer>MIKE PET GROOMING</footer>
-</body></html>
+  <main class="card">
+    <div class="logo">🐾</div>
+    <h1>MIKE PET GROOMING</h1>
+    <p>麥克寵物美容精品<br>管理員登入</p>
+    <div id="google-login"></div>
+    <div id="message">請使用管理員 Google 帳號登入</div>
+  </main>
+
+  <script>
+    const CLIENT_ID = "104914074364-ct1hvl8js8ge84i55os28nnk0j0kodql.apps.googleusercontent.com";
+
+    function showMessage(text) {
+      document.getElementById("message").textContent = text;
+    }
+
+    async function handleCredential(response) {
+      showMessage("正在驗證管理員身分……");
+
+      try {
+        const result = await fetch("/api/auth/google", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            credential: response.credential
+          })
+        });
+
+        const data = await result.json();
+
+        if (!result.ok || !data.ok) {
+          showMessage("登入失敗：" + (data.error || "請確認管理員帳號"));
+          return;
+        }
+
+        showMessage("Google 身分驗證成功，但管理後台尚未開放。");
+      } catch (error) {
+        showMessage("連線失敗，請稍後再試。");
+      }
+    }
+
+    window.onload = function () {
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: handleCredential
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("google-login"),
+        {
+          theme: "outline",
+          size: "large",
+          text: "signin_with",
+          shape: "pill",
+          width: 280
+        }
+      );
+    };
+  </script>
+</body>
+</html>
