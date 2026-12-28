@@ -8,12 +8,8 @@ binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "mike-pet-grooming"
-database_id = "REPLACE_WITH_NEW_D1_DATABASE_ID"
-
-[[r2_buckets]]
-binding = "PHOTOS"
-bucket_name = "mike-pet-grooming-photos"
+database_name = "mike-pet-grooming-db"
+database_id = "38c57762-c748-49dd-957d-2b5c1cc9e8d1"
 
 [vars]
 APP_NAME = "MIKE PET GROOMING"
